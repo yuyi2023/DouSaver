@@ -37,6 +37,21 @@ export DEVECO_SDK_HOME=/Applications/DevEco-Studio.app/Contents/sdk
 
 > 仓库中不包含任何签名证书与密码，需要你用自己的开发者账号生成签名。
 
+## 下载与版本
+
+- GitHub Releases 只提供**未签名 HAP**，需要自行使用 DevEco Studio 或签名工具签名后安装
+- 本地维护版本库 `releases/<版本>/`：同时保存签名包与未签名包（不入库）
+- 每个版本目录包含 `release.json`（版本号、构建时间、大小、SHA256）
+
+## 发布（维护者）
+
+```bash
+tools/release.sh            # 本地构建并归档：签名包 + 未签名包
+tools/release.sh --github   # 额外创建/更新 GitHub Release，只上传未签名包
+```
+
+发布脚本约定：签名包只保存在本地 `releases/`，GitHub 永远只上传 `*-unsigned.hap`。
+
 ## 使用
 
 1. 在抖音复制作品分享链接或整段口令
@@ -63,7 +78,8 @@ entry/src/main/ets/
 └── view/AlbumSaveButton.ets        # 系统 SaveButton 封装
 tools/
 ├── verify-parse.mjs                # 解析链路本地验证脚本（Node）
-└── gen-icon.mjs                    # 分层应用图标生成脚本
+├── gen-icon.mjs                    # 分层应用图标生成脚本
+└── release.sh                      # 本地版本库归档 + GitHub Release（只传未签名包）
 ```
 
 ## 已知限制
