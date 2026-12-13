@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "DouSaver main module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "DouSaver"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "DouSaver"
+    }
+  ]
+}

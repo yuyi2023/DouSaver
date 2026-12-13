@@ -1,0 +1,10 @@
+* text=auto
+
+# 二进制文件不做文本 diff / 换行转换
+*.hap binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.p12 binary
+*.cer binary
+*.p7b binary

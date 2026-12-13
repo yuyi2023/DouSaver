@@ -1,0 +1,22 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# 本机签名与构建辅助（不入库）
+/.sign
+
+# 系统与编辑器
+.DS_Store
+**/.DS_Store
+
+# AI 工作区与内部计划文档
+/.trae

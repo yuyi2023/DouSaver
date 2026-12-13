@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.cengceng.dousaver",
+    "vendor": "cengceng",
+    "versionCode": 1000002,
+    "versionName": "1.1.0",
+    "icon": "$media:layered_image",
+    "label": "$string:app_name"
+  }
+}
