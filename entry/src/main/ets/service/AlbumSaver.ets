@@ -135,7 +135,7 @@ export class AlbumSaver {
    * 媒体库按内容解码会失败，这里解码后重新编码成 JPEG 落到 cacheDir。
    */
   private static async ensureJpegPath(context: common.UIAbilityContext, path: string, index: number): Promise<string> {
-    if (AlbumSaver.isJpeg(path)) {
+    if (await AlbumSaver.isJpeg(path)) {
       return path;
     }
     let src: image.ImageSource | null = null;
@@ -172,12 +172,12 @@ export class AlbumSaver {
   }
 
   /** 读前 4 字节判断是否 JPEG（FF D8 FF） */
-  private static isJpeg(path: string): boolean {
+  private static async isJpeg(path: string): Promise<boolean> {
     let file: fs.File | null = null;
     try {
-      file = fs.openSync(path, fs.OpenMode.READ_ONLY);
+      file = await fs.open(path, fs.OpenMode.READ_ONLY);
       const head: ArrayBuffer = new ArrayBuffer(4);
-      fs.readSync(file.fd, head);
+      await fs.read(file.fd, head);
       const bytes: Uint8Array = new Uint8Array(head);
       return bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
     } catch (e) {
@@ -185,7 +185,7 @@ export class AlbumSaver {
     } finally {
       if (file !== null) {
         try {
-          fs.closeSync(file);
+          await fs.close(file);
         } catch (e) {
           // 忽略
         }
