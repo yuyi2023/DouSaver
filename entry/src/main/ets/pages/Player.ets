@@ -168,18 +168,35 @@ struct Player {
   }
 
   private async createPlayer(): Promise<void> {
-    const stat: fs.Stat = fs.statSync(this.filePath);
-    const file: fs.File = fs.openSync(this.filePath, fs.OpenMode.READ_ONLY);
-    this.outputFile = file;
-    const player: media.AVPlayer = await media.createAVPlayer();
-    this.avPlayer = player;
-    this.bindEvents(player);
-    const src: media.AVFileDescriptor = {
-      fd: file.fd,
-      offset: 0,
-      length: stat.size
-    };
-    player.fdSrc = src;
+    const file: fs.File = await fs.open(this.filePath, fs.OpenMode.READ_ONLY);
+    try {
+      if (this.released) {
+        return;
+      }
+      const stat: fs.Stat = await fs.stat(file.fd);
+      if (this.released) {
+        return;
+      }
+      const player: media.AVPlayer = await media.createAVPlayer();
+      if (this.released) {
+        await player.release();
+        return;
+      }
+      this.outputFile = file;
+      this.avPlayer = player;
+      this.bindEvents(player);
+      const src: media.AVFileDescriptor = {
+        fd: file.fd,
+        offset: 0,
+        length: stat.size
+      };
+      player.fdSrc = src;
+    } finally {
+      // 初始化中途退出或失败时，文件尚未交给 release() 管理
+      if (this.outputFile !== file) {
+        await fs.close(file);
+      }
+    }
   }
 
   private bindEvents(player: media.AVPlayer): void {

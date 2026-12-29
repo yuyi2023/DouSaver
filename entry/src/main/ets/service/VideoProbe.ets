@@ -13,11 +13,11 @@ export class VideoProbe {
     let extractor: media.AVMetadataExtractor | null = null;
     let file: fs.File | null = null;
     try {
-      const stat: fs.Stat = fs.statSync(path);
+      file = await fs.open(path, fs.OpenMode.READ_ONLY);
+      const stat: fs.Stat = await fs.stat(file.fd);
       if (stat.size <= 0) {
         return '';
       }
-      file = fs.openSync(path, fs.OpenMode.READ_ONLY);
       extractor = await media.createAVMetadataExtractor();
       extractor.fdSrc = {
         fd: file.fd,
@@ -36,7 +36,7 @@ export class VideoProbe {
       }
       if (file !== null) {
         try {
-          fs.closeSync(file);
+          await fs.close(file);
         } catch (e) {
           // 文件句柄已失效，忽略
         }
